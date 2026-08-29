@@ -9,6 +9,7 @@ global using UniverseLib;
 global using UniverseLib.Utility;
 using UnityExplorer.CatmullRom;
 using UnityExplorer.Config;
+using UnityExplorer.MCP;
 using UnityExplorer.ObjectExplorer;
 using UnityExplorer.Runtime;
 using UnityExplorer.UI;
@@ -67,6 +68,7 @@ namespace UnityExplorer
         static void LateInit()
         {
             SceneHandler.Init();
+            McpManager.Initialize();
 
             Log($"Creating UI...");
 

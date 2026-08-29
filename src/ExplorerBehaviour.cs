@@ -1,4 +1,5 @@
 ﻿using UnityExplorer.Config;
+using UnityExplorer.MCP;
 using UnityExplorer.UI;
 using UnityExplorer.UI.Panels;
 using UnityExplorer.UI.Widgets;
@@ -38,6 +39,7 @@ namespace UnityExplorer
         internal void Update()
         {
             ExplorerCore.Update();
+            McpManager.PumpMainThread();
         }
 
         // For editor, to clean up objects
@@ -53,6 +55,8 @@ namespace UnityExplorer
         {
             if (quitting) return;
             quitting = true;
+            McpManager.Shutdown();
+
             if (UIManager.UIRoot)
                 TryDestroy(UIManager.UIRoot.transform.root.gameObject);
 
