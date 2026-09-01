@@ -50,7 +50,10 @@ namespace UnityExplorer.UI
 
         public static RectTransform NavBarRect;
         public static GameObject NavbarTabButtonHolder;
-        private static readonly Vector2 NAVBAR_DIMENSIONS = new(1610f, 35f);
+        // Reserve one standard tab width plus spacing for the built-in MCP panel.
+        // Without this, the fixed-width navbar compresses/overlaps tab content and the
+        // gaps between some buttons appear to disappear.
+        private static readonly Vector2 NAVBAR_DIMENSIONS = new(1695f, 35f);
 
         private static ButtonRef closeBtn;
         private static TimeScaleWidget timeScaleWidget;
