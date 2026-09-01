@@ -1,4 +1,4 @@
-﻿using UnityExplorer.Config;
+using UnityExplorer.Config;
 using UnityExplorer.CSConsole;
 using UnityExplorer.Inspectors;
 using UnityExplorer.UI.Panels;
@@ -28,6 +28,7 @@ namespace UnityExplorer.UI
             PostProcessingPanel,
             AnimatorPanel,
             Misc,
+            Mcp,
         }
 
         public enum VerticalAnchor
@@ -49,7 +50,10 @@ namespace UnityExplorer.UI
 
         public static RectTransform NavBarRect;
         public static GameObject NavbarTabButtonHolder;
-        private static readonly Vector2 NAVBAR_DIMENSIONS = new(1610f, 35f);
+        // Reserve one standard tab width plus spacing for the built-in MCP panel.
+        // Without this, the fixed-width navbar compresses/overlaps tab content and the
+        // gaps between some buttons appear to disappear.
+        private static readonly Vector2 NAVBAR_DIMENSIONS = new(1695f, 35f);
 
         private static ButtonRef closeBtn;
         private static TimeScaleWidget timeScaleWidget;
@@ -102,6 +106,7 @@ namespace UnityExplorer.UI
             UIPanels.Add(Panels.PostProcessingPanel, new PostProcessingPanel(UiBase));
             UIPanels.Add(Panels.AnimatorPanel, new AnimatorPanel(UiBase));
             UIPanels.Add(Panels.Misc, new UnityExplorer.UI.Panels.Misc(UiBase));
+            UIPanels.Add(Panels.Mcp, new McpPanel(UiBase));
             UIPanels.Add(Panels.Options, new OptionsPanel(UiBase));
             UIPanels.Add(Panels.UIInspectorResults, new MouseInspectorResultsPanel(UiBase));
 
